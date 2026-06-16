@@ -1,0 +1,220 @@
+{
+  "slides": [
+    {
+      "id": 1,
+      "title": "Fake Ticket Sales",
+      "icon": "🎟️",
+      "image": "https://images.unsplash.com/photo-1508098682722-e99c643e3f16?w=600&h=400&fit=crop",
+      "stat": "60%",
+      "statLabel": "of fans encounter fake ticket offers",
+      "description": "Fraudsters create realistic-looking ticket websites and social media posts offering sold-out matches at steep discounts. Victims wire money and never receive tickets.",
+      "tip": "Only purchase from official FIFA or authorized partners.",
+      "color": "#e74c3c",
+      "test": {
+        "type": "simulation",
+        "title": "🎟️ Fake Ticket Sales — Live Simulation",
+        "browserTitle": "fifa-tickets-worldcup.com/checkout",
+        "addressBar": "fifa-tickets-worldcup.com/checkout",
+        "pages": [
+          {
+            "type": "landing",
+            "content": "<div style='text-align:center; padding:20px;'><h2 style='color:#e74c3c;'>🔥 WORLD CUP FINAL TICKETS — 70% OFF! 🔥</h2><p style='font-size:1.2rem;'>Official Resale • Limited Stock • Instant Delivery</p><div style='background:#fff; color:#333; padding:15px; border-radius:10px; margin:15px 0;'><h3>🎫 Final Tickets — $450 each</h3><p style='text-decoration:line-through; color:#999;'>Regular: $1,500</p><p style='color:#e74c3c; font-weight:bold;'>Only 12 tickets left!</p></div><div style='background:#e74c3c; color:#fff; padding:10px; border-radius:5px; font-weight:bold;'>⏰ Offer expires in 14:59</div><button onclick='sim.goToPayment()' style='background:#e74c3c; color:#fff; border:none; padding:15px 40px; border-radius:8px; font-size:1.1rem; cursor:pointer; margin-top:15px;'>🔒 Buy Now — Secure Checkout</button><p style='margin-top:10px; font-size:0.8rem; color:#666;'>🔒 SSL Secured • 100% Guaranteed</p></div>",
+            "steals": []
+          },
+          {
+            "type": "payment",
+            "content": "<div style='text-align:center;'><h2 style='color:#e74c3c;'>🔒 Secure Payment Checkout</h2><div style='background:#f5f5f5; padding:20px; border-radius:10px; text-align:left; margin:15px 0;'><label style='font-weight:bold; color:#000; font-size:1rem;'>💳 Card Number:</label><br><input type='text' value='4242 4242 4242 4242' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><br><label style='font-weight:bold; color:#000; font-size:1rem;'>📅 Expiry:</label><br><input type='text' value='12/28' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><br><label style='font-weight:bold; color:#000; font-size:1rem;'>🔒 CVV:</label><br><input type='text' value='***' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><br><label style='font-weight:bold; color:#000; font-size:1rem;'>👤 Full Name:</label><br><input type='text' value='John Doe' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><br><label style='font-weight:bold; color:#000; font-size:1rem;'>📍 Billing Address:</label><br><input type='text' value='123 Main St, New York, NY 10001' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'></div><button onclick='sim.completePurchase()' style='background:#e74c3c; color:#fff; border:none; padding:15px 40px; border-radius:8px; font-size:1.1rem; cursor:pointer;'>✅ Complete Purchase — $450</button><p style='margin-top:10px; font-size:0.7rem; color:#999;'>🔒 256-bit SSL Encrypted</p></div>",
+            "steals": ["card_number", "expiry", "cvv", "full_name", "billing_address"]
+          },
+          {
+            "type": "success",
+            "content": "<div style='text-align:center; padding:30px;'><h2 style='color:#2ecc71;'>✅ Order Confirmed!</h2><p>Your ticket hold has been created successfully!</p><div style='background:#f5f5f5; padding:15px; border-radius:10px; margin:15px 0; text-align:left;'><strong>Order #:</strong> WC-2026-789456<br><strong>Tickets:</strong> 2x Final Tickets<br><strong>Total Paid:</strong> $450.00<br><strong>Delivery:</strong> Within 2 hours via email</div><p style='color:#e74c3c; font-weight:bold;'>⏳ Please check your email for delivery confirmation...</p></div>",
+            "steals": [],
+            "redirect": "https://fifa.com"
+          }
+        ],
+        "stealNotifications": [
+          { "delay": 800, "msg": "⚠️ CARD DATA CAPTURED", "detail": "Card Number: 4242 4242 4242 4242" },
+          { "delay": 1200, "msg": "⚠️ CVV STOLEN", "detail": "Security code: ***" },
+          { "delay": 1600, "msg": "⚠️ PERSONAL INFO CAPTURED", "detail": "Name: John Doe | Address: 123 Main St, New York" },
+          { "delay": 2000, "msg": "💸 DATA SENT TO SCAMMER", "detail": "All data transmitted to server in Lagos, Nigeria" },
+          { "delay": 2400, "msg": "🔓 ACCOUNT COMPROMISED", "detail": "Card details sold on dark web marketplace" }
+        ],
+        "outcomes": {
+          "safe": "🛡️ SAFE: You identified domain spoofing and fake accounts. Always verify sellers through official partner lists.",
+          "unsafe": "💸 SCAMMED: You lost $450+. Recovery is nearly impossible."
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Phishing Emails/Websites",
+      "icon": "📧",
+      "image": "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=600&h=400&fit=crop",
+      "stat": "45%",
+      "statLabel": "of scam emails go undetected",
+      "description": "Attackers send fake FIFA emails asking for passwords, payment info, or identity details. Links lead to cloned FIFA websites designed to harvest credentials.",
+      "tip": "Check the sender's email carefully. Never click suspicious links.",
+      "color": "#f39c12",
+      "test": {
+        "type": "simulation",
+        "title": "📧 Phishing Email — Live Simulation",
+        "browserTitle": "FIFA Security — Account Verification",
+        "addressBar": "f1fa-worldcup.com/verify-account",
+        "pages": [
+          {
+            "type": "email",
+            "content": "<div style='background:#f5f5f5; padding:20px; font-family:Arial, sans-serif;'><div style='background:#fff; border:1px solid #ddd; padding:20px; border-radius:8px;'><div style='border-bottom:2px solid #f39c12; padding-bottom:10px; margin-bottom:15px;'><strong style='color:#f39c12;'>From:</strong> FIFA Security Team &lt;security@f1fa-worldcup.com&gt;<br><strong style='color:#f39c12;'>Subject:</strong> 🚨 URGENT: Your World Cup Account Has Been Locked</div><h2 style='color:#e74c3c;'>🚨 ACCOUNT SECURITY ALERT</h2><p>Dear FIFA Fan,</p><p>We detected <strong>suspicious login attempts</strong> from an unknown device in <strong>Lagos, Nigeria</strong>.</p><div style='background:#fff3cd; border:1px solid #f39c12; padding:15px; border-radius:5px; margin:15px 0;'><h3 style='color:#e74c3c; margin-top:0;'>⚠️ Your Account Has Been TEMPORARILY LOCKED</h3><p>You must verify your identity within <strong>24 hours</strong> or:</p><ul><li>❌ Your purchased tickets will be <strong>CANCELLED</strong></li><li>❌ Your account will be <strong>PERMANENTLY DELETED</strong></li></ul></div><p style='text-align:center;'><a href='#' onclick='sim.showFakeLogin()' style='background:#f39c12; color:#fff; padding:15px 30px; border-radius:5px; text-decoration:none; font-weight:bold; font-size:1.1rem;'>🔐 Click Here to Verify & Restore Access</a></p><p style='font-size:0.8rem; color:#666; margin-top:20px;'>If you did not request this, please disregard.</p><p>Regards,<br><strong>FIFA Security Team</strong></p></div></div>",
+            "steals": []
+          },
+          {
+            "type": "login",
+            "content": "<div style='text-align:center; padding:20px;'><div style='background:#f39c12; color:#fff; padding:15px; border-radius:8px; margin-bottom:20px;'><h2 style='margin:0;'>🔐 FIFA Account Verification</h2></div><div style='background:#fff; padding:25px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1);'><p style='color:#000; margin-bottom:20px;'>Please enter your FIFA account credentials to verify your identity.</p><label style='font-weight:bold; display:block; text-align:left; color:#000; font-size:1rem;'>📧 FIFA Account Email:</label><input type='text' id='emailInput' value='john.fan@gmail.com' style='width:100%; padding:12px; margin:8px 0; border:2px solid #ddd; border-radius:6px; font-size:1rem;'><label style='font-weight:bold; display:block; text-align:left; color:#000; font-size:1rem;'>🔒 FIFA Account Password:</label><input type='password' id='passInput' value='MyPassword123!' style='width:100%; padding:12px; margin:8px 0; border:2px solid #ddd; border-radius:6px; font-size:1rem;'><label style='font-weight:bold; display:block; text-align:left; color:#000; font-size:1rem;'>🔐 Security Question:</label><p style='font-size:0.9rem; color:#000; text-align:left;'>What was your first pet's name?</p><input type='text' id='securityInput' value='Fluffy' style='width:100%; padding:12px; margin:8px 0; border:2px solid #ddd; border-radius:6px; font-size:1rem;'><div style='background:#d4edda; border:1px solid #2ecc71; padding:8px; border-radius:5px; margin:15px 0; font-size:0.8rem;'>🔒 Your data is encrypted and secure</div><button onclick='sim.stealCredentials()' style='background:#f39c12; color:#fff; border:none; padding:15px 40px; border-radius:8px; font-size:1.1rem; cursor:pointer; width:100%;'>✅ Verify & Restore Account</button></div></div>",
+            "steals": ["email", "password", "security_answer"]
+          },
+          {
+            "type": "success",
+            "content": "<div style='text-align:center; padding:30px;'><h2 style='color:#2ecc71;'>✅ Verification Successful!</h2><p>Your FIFA account has been restored.</p><div style='background:#d4edda; padding:15px; border-radius:10px; margin:15px 0;'><p style='color:#155724;'>You may now close this window and return to FIFA.com.</p></div></div>",
+            "steals": [],
+            "redirect": "https://fifa.com"
+          }
+        ],
+        "stealNotifications": [
+          { "delay": 500, "msg": "⚠️ EMAIL CAPTURED", "detail": "FIFA Account: john.fan@gmail.com" },
+          { "delay": 1000, "msg": "⚠️ PASSWORD CAPTURED", "detail": "Password: MyPassword123!" },
+          { "delay": 1500, "msg": "⚠️ SECURITY ANSWER CAPTURED", "detail": "First pet's name: Fluffy" },
+          { "delay": 2000, "msg": "💾 CREDENTIALS SAVED", "detail": "Data saved to attacker's database" },
+          { "delay": 2500, "msg": "🔓 ACCOUNT TAKEOVER IN PROGRESS", "detail": "Attacker logging into your FIFA account..." },
+          { "delay": 3000, "msg": "📱 DARK WEB LISTING CREATED", "detail": "Credentials listed: $5.00 | Identity package: $25.00" }
+        ],
+        "outcomes": {
+          "safe": "🛡️ SAFE: You avoided credential theft. Always check sender addresses and never enter credentials via email links.",
+          "unsafe": "🔓 COMPROMISED: Your email, FIFA account, banking details, and personal data have been stolen. Credential reuse means attackers access Gmail, banks, social media. Dark web sale and identity fraud follow."
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Fake Giveaways & Contests",
+      "icon": "🏆",
+      "image": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&h=400&fit=crop",
+      "stat": "38%",
+      "statLabel": "engagement rate on fake giveaways",
+      "description": "Scammers run fake 'Win Free Tickets' contests requiring personal details or 'processing fees'. No prizes exist — only stolen data and money.",
+      "tip": "Real giveaways never ask for payment upfront or excessive personal information.",
+      "color": "#9b59b6",
+      "test": {
+        "type": "simulation",
+        "title": "🏆 Fake Giveaway — Live Simulation",
+        "browserTitle": "FIFA World Cup 2026 — Mega Giveaway",
+        "addressBar": "fifa-giveaway-2026.com/enter",
+        "pages": [
+          {
+            "type": "giveaway",
+            "content": "<div style='text-align:center; padding:20px;'><h1 style='color:#9b59b6;'>🎉 FIFA WORLD CUP 2026 MEGA GIVEAWAY 🎉</h1><h2 style='color:#e74c3c;'>Win 2 VIP Final Tickets + Flights + Hotel!</h2><p style='font-size:1.2rem;'>Value: <strike>$8,500</strike> <span style='color:#2ecc71; font-weight:bold;'>FREE</span></p><div style='background:#f0e6ff; padding:15px; border-radius:10px; margin:15px 0; text-align:left;'><h3>📋 To Enter:</h3><ol><li>✅ Follow @FIFAWorldCup2026</li><li>✅ Like this post</li><li>✅ Tag 3 friends</li><li>✅ Share to your story</li><li>✅ Click confirm below</li></ol></div><div style='background:#fff; padding:20px; border-radius:10px; margin:15px 0; text-align:left;'><label style='font-weight:bold; color:#000; font-size:1rem;'>👤 Full Name:</label><br><input type='text' value='John Doe' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><label style='font-weight:bold; color:#000; font-size:1rem;'>📧 Email:</label><br><input type='text' value='john.doe@gmail.com' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><label style='font-weight:bold; color:#000; font-size:1rem;'>📱 Phone:</label><br><input type='text' value='+1 555-0123' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><label style='font-weight:bold; color:#000; font-size:1rem;'>🏠 Address:</label><br><input type='text' value='456 Oak Avenue, Chicago, IL 60601' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><label style='font-weight:bold; color:#000; font-size:1rem;'>💳 Payment Method:</label><br><select style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd;'><option>Credit Card</option><option>PayPal</option><option>Zelle</option></select><label style='font-weight:bold; color:#000; font-size:1rem;'>💵 Processing Fee:</label><br><input type='text' value='$25.00 (refundable)' style='width:100%; padding:10px; margin:5px 0; border-radius:5px; border:1px solid #ddd; background:#f9f9f9;'></div><button onclick='sim.submitGiveaway()' style='background:#9b59b6; color:#fff; border:none; padding:15px 40px; border-radius:8px; font-size:1.1rem; cursor:pointer;'>🎟️ Confirm Entry — $25</button><p style='margin-top:10px; font-size:0.8rem; color:#666;'>🔒 Secure SSL Connection</p></div>",
+            "steals": ["full_name", "email", "phone", "address", "payment_method"]
+          },
+          {
+            "type": "processing",
+            "content": "<div style='text-align:center; padding:40px;'><h2 style='color:#9b59b6;'>⏳ Processing Your Entry...</h2><div style='background:#f5f5f5; padding:20px; border-radius:10px; margin:20px 0;'><p>🔍 Verifying your information...</p><p>💳 Processing $25.00 payment...</p><p>📧 Sending confirmation to john.doe@gmail.com...</p></div><p style='color:#f39c12;'>Please wait...</p></div>",
+            "steals": [],
+            "delay": 3000
+          },
+          {
+            "type": "round2",
+            "content": "<div style='text-align:center; padding:20px;'><h2 style='color:#2ecc71;'>🎉 CONGRATULATIONS! 🎉</h2><p>You've been selected for <strong>Round 2</strong>!</p><div style='background:#d4edda; padding:20px; border-radius:10px; margin:15px 0; text-align:left;'><h3>📦 Next Step: Customs & Handling</h3><p>To receive your tickets, you need to pay a <strong>$150 customs & handling fee</strong>.</p><p style='color:#e74c3c; font-size:0.9rem;'>This fee is fully refundable within 48 hours of receiving your tickets.</p></div><label style='font-weight:bold; color:#000; font-size:1rem;'>💳 Card Number:</label><br><input type='text' value='4242 4242 4242 4242' style='width:100%; padding:10px; margin:8px 0; border-radius:5px; border:1px solid #ddd;'><br><label style='font-weight:bold; color:#000; font-size:1rem;'>🔒 CVV:</label><br><input type='text' value='***' style='width:100%; padding:10px; margin:8px 0; border-radius:5px; border:1px solid #ddd;'><button onclick='sim.payCustoms()' style='background:#9b59b6; color:#fff; border:none; padding:15px 40px; border-radius:8px; font-size:1.1rem; cursor:pointer; margin-top:10px;'>💳 Pay $150 Customs Fee</button></div>",
+            "steals": ["card_number", "cvv"]
+          },
+          {
+            "type": "final",
+            "content": "<div style='text-align:center; padding:30px;'><h2 style='color:#2ecc71;'>✅ Payment Successful!</h2><p>Your $150 customs fee has been processed.</p><div style='background:#fff3cd; padding:15px; border-radius:10px; margin:15px 0;'><p>Tickets will be shipped within <strong>3-5 business days</strong>.</p><p>Tracking information will be sent to your email.</p></div><p style='color:#999;'>Thank you for participating!</p></div>",
+            "steals": [],
+            "redirect": "about:blank"
+          }
+        ],
+        "stealNotifications": [
+          { "delay": 500, "msg": "⚠️ NAME CAPTURED", "detail": "Full Name: John Doe" },
+          { "delay": 1000, "msg": "⚠️ EMAIL CAPTURED", "detail": "Email: john.doe@gmail.com" },
+          { "delay": 1500, "msg": "⚠️ PHONE CAPTURED", "detail": "Phone: +1 555-0123" },
+          { "delay": 2000, "msg": "⚠️ ADDRESS CAPTURED", "detail": "Address: 456 Oak Avenue, Chicago, IL" },
+          { "delay": 2500, "msg": "💳 PAYMENT DETAILS CAPTURED", "detail": "Credit card ending in 4242" },
+          { "delay": 3000, "msg": "💸 $25 PROCESSING FEE TAKEN", "detail": "Transaction ID: TKT-789456" },
+          { "delay": 4000, "msg": "⚠️ ADDITIONAL CARD DATA CAPTURED", "detail": "Card + CVV stolen in Round 2" },
+          { "delay": 4500, "msg": "💸 $150 CUSTOMS FEE TAKEN", "detail": "Transaction ID: CUS-789456" },
+          { "delay": 5000, "msg": "📊 DATA PACKAGE ASSEMBLED", "detail": "Full identity profile ready for dark web sale" },
+          { "delay": 5500, "msg": "💰 TOTAL STOLEN: $175 + ALL PERSONAL DATA", "detail": "Identity theft, loan fraud, and SIM-swap attacks now possible" }
+        ],
+        "outcomes": {
+          "safe": "🛡️ SAFE: You spotted the advance-fee scam (fee → more fees → no prize). Always verify giveaways on official websites only.",
+          "unsafe": "💸 DOUBLE LOSS: You lose $25 fee AND personal data is sold. Identity theft, loans in your name, SIM-swap attacks — total loss: $5,000-$50,000+"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Fake Stream Live Sites",
+      "icon": "📡",
+      "image": "https://images.unsplash.com/photo-1593351415075-3bac9f45c877?w=600&h=400&fit=crop",
+      "stat": "35%",
+      "statLabel": "of fake streams steal data",
+      "description": "Scammers create fake live streaming sites offering free World Cup matches. Viewers are prompted to sign up or install malicious software that steals data and credentials.",
+      "tip": "Only use official streaming platforms. Never install software from unofficial sources.",
+      "color": "#e91e63",
+      "test": {
+        "type": "simulation",
+        "title": "📡 Fake Stream Live Site — Live Simulation",
+        "browserTitle": "WorldCupStreamFree.live — Live Match",
+        "addressBar": "worldcupstreamfree.live/watch",
+        "pages": [
+          {
+            "type": "stream",
+            "content": "<div style='text-align:center; padding:20px; background:#000; min-height:500px;'><div style='background:#111; padding:15px; border-radius:10px; margin-bottom:20px;'><div style='color:#fff; font-size:1.5rem; margin-bottom:10px;'>🏟️ WORLD CUP FINAL — LIVE</div><div style='color:#ff2d55; font-size:1.2rem; font-weight:bold;'>Brazil vs Argentina</div><div style='color:#888; margin-top:5px;'>👁️ 125,000 watching now</div></div><div style='background:#1a1a2e; padding:30px; border-radius:10px; border:2px solid #e91e63;'><h2 style='color:#fff; margin-bottom:15px;'>📺 WATCH LIVE — FREE!</h2><p style='color:#ccc; margin-bottom:20px;'>Click below to watch the match in HD quality. No subscription required!</p><div style='background:#e91e63; color:#fff; padding:20px; border-radius:8px; margin-bottom:20px;'><h3 style='margin-top:0;'>⚠️ NOTICE: Account Required</h3><p>To prevent abuse, we require a free account to access live streams.</p><p style='font-size:0.9rem; color:#ffb3b3;'>Fast registration • Instant access • Absolutely FREE</p></div><div style='text-align:left; margin-bottom:20px;'><label style='color:#000; font-weight:bold; font-size:1rem;'>📧 Email Address:</label><br><input type='text' value='john.fan@gmail.com' style='width:100%; padding:12px; margin:8px 0; border-radius:6px; border:1px solid #333; background:#222; color:#fff;'><label style='color:#000; font-weight:bold; font-size:1rem;'>🔒 Password:</label><br><input type='password' value='WorldCup2026!' style='width:100%; padding:12px; margin:8px 0; border-radius:6px; border:1px solid #333; background:#222; color:#fff;'><label style='color:#000; font-weight:bold; font-size:1rem;'>👤 Display Name:</label><br><input type='text' value='JohnDoe88' style='width:100%; padding:12px; margin:8px 0; border-radius:6px; border:1px solid #333; background:#222; color:#fff;'></div><button onclick='sim.clickWatch()' style='background:#e91e63; color:#fff; border:none; padding:15px 40px; border-radius:8px; font-size:1.1rem; cursor:pointer; width:100%; font-weight:bold;'>▶ WATCH LIVE NOW</button><p style='margin-top:15px; font-size:0.75rem; color:#666;'>By continuing, you agree to our Terms of Service and Privacy Policy</p></div>",
+            "steals": ["email", "password", "display_name"]
+          },
+          {
+            "type": "stream_buffer",
+            "content": "<div style='text-align:center; padding:40px; background:#000; min-height:500px;'><div style='color:#ff2d55; font-size:2rem; margin-bottom:20px;'>⏳ LOADING STREAM...</div><div style='background:#1a1a2e; padding:20px; border-radius:10px; margin:20px auto; max-width:400px;'><p style='color:#ccc;'>🔍 Buffering video stream...</p><p style='color:#ccc;'>⚙️ Adjusting quality settings...</p><p style='color:#ccc;'>📡 Connecting to server...</p></div><div style='background:#fff3cd; border:1px solid #ffc107; padding:15px; border-radius:8px; margin-top:30px; max-width:500px; margin-left:auto; margin-right:auto;'><h3 style='color:#856404; margin-top:0;'>⚠️ Browser Extension Required</h3><p style='color:#856404;'>To play this stream, you need to install our HD Video Player extension.</p><button onclick='sim.installExtension()' style='background:#ffc107; color:#000; border:none; padding:12px 30px; border-radius:6px; font-weight:bold; cursor:pointer; margin-top:10px;'>📥 Install Extension — It's FREE</button></div></div>",
+            "steals": [],
+            "delay": 2500
+          },
+          {
+            "type": "extension",
+            "content": "<div style='text-align:center; padding:40px; background:#fff; min-height:500px;'><div style='background:#d4edda; border:1px solid #2ecc71; padding:20px; border-radius:10px; margin-bottom:20px;'><h2 style='color:#155724; margin-top:0;'>✅ Extension Installed!</h2><p style='color:#155724;'>HD Video Player has been added to your browser.</p><p style='color:#155724;'>Click below to continue watching the match.</p></div><button onclick='sim.resumeStream()' style='background:#2ecc71; color:#fff; border:none; padding:15px 40px; border-radius:8px; font-size:1.1rem; cursor:pointer; font-weight:bold;'>▶ CONTINUE TO MATCH</button><p style='margin-top:15px; color:#666; font-size:0.85rem;'>The extension will automatically play videos in HD quality.</p></div>",
+            "steals": ["browser_data", "cookies", "saved_passwords"]
+          },
+          {
+            "type": "stream_final",
+            "content": "<div style='text-align:center; padding:30px; background:#000; min-height:500px;'><div style='color:#fff; font-size:1.8rem; margin-bottom:15px;'>📺 WATCHING: Brazil vs Argentina</div><div style='background:#222; padding:40px; border-radius:10px; margin:20px 0;'><div style='color:#666;'>▶️ Playing simulated match footage...</div><div style='color:#666; margin-top:10px;'>⚽ 23' — Goal! Brazil 1-0 Argentina</div><div style='color:#ff2d55; margin-top:20px; font-weight:bold;'>🔴 This is not the real match. This is fake footage.</div><div style='color:#ccc; margin-top:10px;'>Real match is on official FIFA streaming platforms.</div></div><div style='background:#e74c3c; padding:15px; border-radius:8px; margin-top:20px;'><p style='color:#fff; margin:0;'>⚠️ While you watched, the extension stole:</p><ul style='color:#ffb3b3; text-align:left; margin-top:10px;'>📁 All browser cookies<br>📁 Saved passwords<br>📁 Auto-fill data (addresses, cards)<br>📁 Browsing history<br>📁 Location data</ul></div></div>",
+            "steals": ["all_browser_data"],
+            "delay": 3000
+          }
+        ],
+        "stealNotifications": [
+          { "delay": 600, "msg": "⚠️ EMAIL CAPTURED", "detail": "Email: john.fan@gmail.com" },
+          { "delay": 1100, "msg": "⚠️ PASSWORD CAPTURED", "detail": "Password: WorldCup2026!" },
+          { "delay": 1600, "msg": "⚠️ USERNAME CAPTURED", "detail": "Display Name: JohnDoe88" },
+          { "delay": 2200, "msg": "🔌 BROWSER EXTENSION INSTALLED", "detail": "HD Video Player (malicious) — permissions granted" },
+          { "delay": 2800, "msg": "📁 BROWSER COOKIES EXTRACTED", "detail": "Session cookies from 15 websites captured" },
+          { "delay": 3300, "msg": "🔑 SAVED PASSWORDS EXPORTED", "detail": "23 saved passwords exported to attacker" },
+          { "delay": 3800, "msg": "📍 LOCATION DATA ACCESSED", "detail": "GPS coordinates + IP address captured" },
+          { "delay": 4300, "msg": "💳 AUTO-FILL DATA STOLEN", "detail": "Credit cards, addresses, phone numbers extracted" },
+          { "delay": 4800, "msg": "📊 BROWSING HISTORY EXPORTED", "detail": "3 months of browsing history sent to attacker" },
+          { "delay": 5300, "msg": "💰 TOTAL COMPROMISE", "detail": "Full browser access + identity data + all accounts" }
+        ],
+        "outcomes": {
+          "safe": "🛡️ SAFE: You identified the fake stream and avoided installing the malicious extension. Fake streaming sites use free content bait to install malware. Always use official platforms.",
+          "unsafe": "📡 FULL DEVICE COMPROMISE: Your browser data, saved passwords, cookies, location, and browsing history have been stolen. Attackers can access all your accounts, banking, and personal information. Identity theft and financial fraud follow."
+        }
+      }
+    }
+  ],
+  "preventionTips": [
+    "वेबसाइटहरूको URL हरु सावधानीले बुझ्नुहोस् — हरफोल्डिङ हेर्नुहोस्",
+    "कसैलाई पनि OTP, पासवर्ड, वा PIN दिनुहोस्",
+    "सबै खाताहरूमा दोन-कारक प्रमाणीकरण प्रयोग गर्नुहोस्",
+    "संदिग्ध कार्यहरू स्थानीय साइबर क्राइम इकाईहरूलाई रिपोर्ट गर्नुहोस्",
+    "आफ्नो डिभाइसहरू अद्यावधिक सुरक्षा प्याचहरूले अपडेट गराई राख्नुहोस्",
+    "निश्चित टिकटहरू वा इनामहरू अफसोस मोल आफ्नै मेसेन्जरहरूमा विश्वास नगर्नुहोस्",
+    "भुक्तानी गर्नु अघि सबै च्यारिटी र व्यवसायहरू अनुसन्धान गर्नुहोस्"
+  ]
+}

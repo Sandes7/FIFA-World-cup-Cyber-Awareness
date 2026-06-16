@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>साइबर अपराध परिदृश्य अनुकरण</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Nepali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans Nepali', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1a1a2e; color: #fff;
+      min-height: 100vh; overflow-x: hidden;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+    /* Fake Browser Chrome */
+    .browser-chrome {
+      background: #2d2d44; border-radius: 12px 12px 0 0;
+      border: 1px solid #3d3d5c; border-bottom: none;
+      padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .browser-dots { display: flex; gap: 6px; }
+    .browser-dots span { width: 12px; height: 12px; border-radius: 50%; }
+    .browser-dots span:nth-child(1) { background: #ff5f57; }
+    .browser-dots span:nth-child(2) { background: #ffbd2e; }
+    .browser-dots span:nth-child(3) { background: #28c840; }
+    .address-bar {
+      flex: 1; background: #1a1a2e; border: 1px solid #3d3d5c;
+      border-radius: 6px; padding: 8px 14px; font-size: 0.85rem;
+      color: #8892b0; font-family: 'Consolas', monospace;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .address-bar .lock { color: #2ecc71; font-size: 0.9rem; }
+    .browser-title { color: #fff; font-weight: 600; font-size: 0.9rem; }
+
+    /* Main Content Area */
+    .browser-content {
+      background: #fff; border: 1px solid #3d3d5c; border-top: none;
+      min-height: 500px; position: relative;
+    }
+    .sim-page { padding: 0; min-height: 500px; }
+
+    /* Attack Notification Panel */
+    .attack-panel {
+      position: fixed; top: 20px; right: 20px; z-index: 1000;
+      width: 320px; max-height: 400px; overflow-y: auto;
+      background: rgba(10, 10, 20, 0.95); border: 1px solid rgba(255, 45, 85, 0.4);
+      border-radius: 12px; box-shadow: 0 10px 40px rgba(255, 45, 85, 0.3);
+      display: none; backdrop-filter: blur(10px);
+    }
+    .attack-panel.show { display: block; animation: slideIn 0.4s ease; }
+    @keyframes slideIn { 0% { transform: translateX(100%); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+    .attack-header {
+      background: linear-gradient(135deg, #ff2d55, #ff3d00);
+      padding: 14px 18px; border-radius: 12px 12px 0 0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .attack-header h3 { font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+    .attack-close {
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    }
+    .attack-body { padding: 12px; }
+    .attack-item {
+      background: rgba(255, 45, 85, 0.1); border-left: 3px solid #ff2d55;
+      padding: 10px 12px; border-radius: 6px; margin-bottom: 8px;
+      animation: fadeIn 0.4s ease; font-size: 0.82rem;
+    }
+    .attack-item .attack-msg { color: #ff2d55; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .attack-item .attack-detail { color: #ffb3b3; font-size: 0.78rem; font-family: 'Consolas', monospace; }
+    @keyframes fadeIn { 0% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: translateY(0); } }
+
+    /* Stolen Data Bank */
+    .stolen-bank {
+      position: fixed; top: 20px; left: 20px; z-index: 1000;
+      width: 300px; background: rgba(10, 10, 20, 0.95);
+      border: 1px solid rgba(255, 150, 0, 0.4); border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(255, 150, 0, 0.3);
+      display: none; backdrop-filter: blur(10px);
+    }
+    .stolen-bank.show { display: block; animation: slideInLeft 0.4s ease; }
+    @keyframes slideInLeft { 0% { transform: translateX(-100%); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+    .stolen-header {
+      background: linear-gradient(135deg, #ff6b35, #ffd700);
+      padding: 12px 16px; border-radius: 12px 12px 0 0;
+      color: #0a0e27; font-weight: 700; font-size: 0.9rem;
+    }
+    .stolen-body { padding: 10px; }
+    .stolen-item {
+      background: rgba(255, 150, 0, 0.1); border-left: 3px solid #ffd700;
+      padding: 8px 10px; border-radius: 6px; margin-bottom: 6px;
+      font-size: 0.78rem; animation: fadeIn 0.4s ease;
+    }
+    .stolen-item .stolen-label { color: #ffd700; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+    .stolen-item .stolen-value { color: #fff; font-family: 'Consolas', monospace; margin-top: 2px; }
+
+    /* Attack Map / Location */
+    .location-alert {
+      position: fixed; bottom: 20px; left: 20px; z-index: 1000;
+      background: rgba(10, 10, 20, 0.95); border: 1px solid rgba(255, 45, 85, 0.4);
+      border-radius: 12px; padding: 16px; width: 280px;
+      box-shadow: 0 10px 40px rgba(255, 45, 85, 0.3);
+      display: none; backdrop-filter: blur(10px);
+    }
+    .location-alert.show { display: block; animation: fadeIn 0.4s ease; }
+    .location-alert h4 { color: #ff2d55; font-size: 0.85rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .location-alert p { font-size: 0.78rem; color: #c5cae9; line-height: 1.5; }
+    .location-alert .coords { font-family: 'Consolas', monospace; color: #ff2d55; font-size: 0.75rem; margin-top: 6px; }
+
+    /* Back Button */
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.05); color: #8892b0; cursor: pointer;
+      font-size: 0.85rem; margin-bottom: 15px; z-index: 1; position: relative;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+    /* Result Screen */
+    .result-screen {
+      display: none; text-align: center; padding: 40px 20px;
+      background: linear-gradient(135deg, #1a1a2e, #2d2d44);
+      min-height: 500px;
+    }
+    .result-screen.show { display: block; }
+    .result-icon { font-size: 4rem; margin-bottom: 20px; }
+    .result-title { font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
+    .result-sub { color: #8892b0; margin-bottom: 30px; font-size: 1rem; }
+    .consequence-box {
+      background: rgba(255, 45, 85, 0.1); border: 1px solid rgba(255, 45, 85, 0.3);
+      border-radius: 14px; padding: 20px; text-align: left; margin-bottom: 20px;
+      max-width: 600px; margin-left: auto; margin-right: auto;
+    }
+    .consequence-box h3 { color: #ff2d55; margin-bottom: 10px; font-size: 1rem; }
+    .consequence-box p { color: #d0d8f0; line-height: 1.7; font-size: 0.95rem; }
+    .action-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 28px; border-radius: 10px; border: none;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      text-decoration: none; display: inline-block; transition: all 0.3s;
+    }
+    .btn-primary { background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; }
+    .btn-primary:hover { transform: scale(1.05); box-shadow: 0 6px 25px rgba(0,150,255,0.4); }
+    .btn-gold { background: linear-gradient(135deg, #ffd700, #ff6b35); color: #0a0e27; }
+    .btn-gold:hover { transform: scale(1.05); }
+    .btn-outline {
+      background: transparent; border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.08); }
+
+    .intro-text {
+      background: rgba(255, 45, 85, 0.08); border: 1px solid rgba(255, 45, 85, 0.25);
+      border-radius: 14px; padding: 20px; margin-bottom: 20px;
+      color: #d0d8f0; line-height: 1.7; font-size: 0.95rem;
+    }
+    .start-btn {
+      display: block; margin: 20px auto; padding: 14px 40px;
+      background: linear-gradient(135deg, #ff2d55, #ff3d00);
+      color: #fff; border: none; border-radius: 10px;
+      font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .start-btn:hover { transform: scale(1.05); box-shadow: 0 6px 25px rgba(255,45,85,0.5); }
+    .not-found { text-align: center; padding: 80px 20px; }
+    .not-found h2 { color: #ff2d55; margin-bottom: 10px; }
+
+    .page-indicator {
+      background: rgba(0,0,0,0.8); color: #fff; padding: 6px 12px;
+      border-radius: 20px; font-size: 0.75rem; position: absolute;
+      top: 10px; right: 10px; z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+      <a class="back-btn" href="index.html">← सबै ठगीहरूमा फर्कनुहोस्</a>
+
+    <div class="browser-chrome">
+      <div class="browser-dots"><span></span><span></span><span></span></div>
+      <div class="browser-title" id="browserTitle">Loading...</div>
+      <div class="address-bar">
+        <span class="lock" id="lockIcon">🔒</span>
+        <span id="addressBar">Loading...</span>
+      </div>
+    </div>
+
+    <div class="browser-content" id="browserContent"></div>
+  </div>
+
+  <!-- Attack Notification Panel -->
+  <div class="attack-panel" id="attackPanel">
+    <div class="attack-header">
+      <h3>⚠️ हमला प्रगतिमा छ</h3>
+      <button class="attack-close" onclick="sim.closePanels()">×</button>
+    </div>
+    <div class="attack-body" id="attackBody"></div>
+  </div>
+
+  <!-- Stolen Data Bank -->
+  <div class="stolen-bank" id="stolenBank">
+    <div class="stolen-header">💾 चोरी भएको डाटा बैंक</div>
+    <div class="stolen-body" id="stolenBody"></div>
+  </div>
+
+  <!-- Location Alert -->
+  <div class="location-alert" id="locationAlert">
+    <h4>📍 ठेगाना सम्झौता भयो</h4>
+    <p>तपाईंको डिभाइसको स्थान ठगले पहुँच गरेको छ।</p>
+    <div class="coords">Lat: 40.7128° N | Long: 74.0060° W<br>IP: 192.168.1.xxx | ISP: Comcast</div>
+  </div>
+
+  <script>
+    let data = {};
+    let currentSlide = null;
+    let currentPage = 0;
+    let stolenData = [];
+    let attackTimers = [];
+
+    fetch('data.json').then(r => r.json()).then(json => {
+      data = json;
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id'));
+      currentSlide = data.slides.find(s => s.id === id && s.test);
+      if (currentSlide && currentSlide.test.type === 'simulation') {
+        initSimulation();
+      } else {
+        document.getElementById('browserContent').innerHTML = '<div class="not-found"><h2>Simulation Not Found</h2><p>Go back and select a valid category.</p></div>';
+      }
+    });
+
+    function initSimulation() {
+      document.getElementById('browserTitle').textContent = currentSlide.test.browserTitle;
+      document.getElementById('addressBar').textContent = currentSlide.test.addressBar;
+      showIntro();
+    }
+
+    function showIntro() {
+      const test = currentSlide.test;
+      document.getElementById('browserContent').innerHTML = `
+        <div style="background:#fff; padding:40px; text-align:center; min-height:500px;">
+          <div style="font-size:3rem; margin-bottom:15px;">${currentSlide.icon}</div>
+          <h1 style="color:#0a0e27; margin-bottom:10px;">${test.title}</h1>
+          <div class="intro-text">${test.intro}</div>
+          <button class="start-btn" onclick="sim.startSimulation()">▶ अनुकरण सुरु गर्नुहोस्</button>
+          <p style="margin-top:15px; color:#8892b0; font-size:0.85rem;">⚠️ यो एक अन्तरक्रियात्मक अनुकरण हो। कुनै वास्तविक डाटा संकलन गरिने छैन।</p>
+        </div>
+      `;
+    }
+
+    const sim = {
+      startSimulation() {
+        currentPage = 0;
+        stolenData = [];
+        attackTimers.forEach(t => clearTimeout(t));
+        attackTimers = [];
+        sim.closePanels();
+        sim.loadPage(0);
+      },
+
+      loadPage(index) {
+        if (index >= currentSlide.test.pages.length) {
+          sim.showResult();
+          return;
+        }
+        currentPage = index;
+        const page = currentSlide.test.pages[index];
+
+        document.getElementById('browserContent').innerHTML = `
+          <div class="sim-page" style="position:relative;">
+            <div class="page-indicator">Page ${index + 1} of ${currentSlide.test.pages.length}</div>
+            ${page.content}
+          </div>
+        `;
+      },
+
+      loadNextPage() {
+        sim.loadPage(currentPage + 1);
+      },
+
+      goToPayment() {
+        sim.loadPage(1);
+        sim.startAttackNotifications();
+      },
+
+      showFakeLogin() {
+        sim.loadPage(1);
+        sim.startAttackNotifications();
+      },
+
+      submitGiveaway() {
+        sim.loadPage(1);
+        sim.startAttackNotifications();
+      },
+
+      completePurchase() {
+        sim.loadPage(2);
+        sim.startAttackNotifications();
+      },
+
+      stealCredentials() {
+        sim.loadPage(2);
+        sim.startAttackNotifications();
+      },
+
+      payCustoms() {
+        sim.loadPage(3);
+        sim.startAttackNotifications();
+      },
+
+      clickWatch() {
+        sim.loadPage(1);
+        sim.startAttackNotifications();
+      },
+
+      installExtension() {
+        sim.loadPage(2);
+      },
+
+      resumeStream() {
+        sim.loadPage(3);
+        setTimeout(() => sim.showResult(), 3500);
+      },
+
+      startAttackNotifications() {
+        const notifications = currentSlide.test.stealNotifications;
+        const stolenBank = document.getElementById('stolenBank');
+        const attackPanel = document.getElementById('attackPanel');
+        const locationAlert = document.getElementById('locationAlert');
+
+        stolenBank.classList.add('show');
+        attackPanel.classList.add('show');
+        locationAlert.classList.add('show');
+
+        notifications.forEach((notif, i) => {
+          const timer = setTimeout(() => {
+            sim.addNotification(notif.msg, notif.detail);
+            if (notif.detail) {
+              sim.addStolenData(notif.msg, notif.detail);
+            }
+          }, notif.delay);
+          attackTimers.push(timer);
+        });
+
+        const finalTimer = setTimeout(() => {
+          attackPanel.classList.remove('show');
+        }, notifications[notifications.length - 1].delay + 4000);
+        attackTimers.push(finalTimer);
+      },
+
+      addNotification(msg, detail) {
+        const body = document.getElementById('attackBody');
+        const item = document.createElement('div');
+        item.className = 'attack-item';
+        item.innerHTML = `<div class="attack-msg">⚠️ ${msg}</div><div class="attack-detail">${detail}</div>`;
+        body.insertBefore(item, body.firstChild);
+      },
+
+      addStolenData(msg, detail) {
+        const body = document.getElementById('stolenBody');
+        let label = 'DATA';
+        if (msg.includes('EMAIL')) label = 'EMAIL';
+        else if (msg.includes('PASSWORD')) label = 'PASSWORD';
+        else if (msg.includes('CARD')) label = 'CARD';
+        else if (msg.includes('CVV')) label = 'CVV';
+        else if (msg.includes('NAME')) label = 'NAME';
+        else if (msg.includes('PHONE')) label = 'PHONE';
+        else if (msg.includes('ADDRESS')) label = 'ADDRESS';
+        else if (msg.includes('SECURITY')) label = 'SECURITY ANSWER';
+        else if (msg.includes('SENT') || msg.includes('SAVED')) label = 'TRANSMITTED';
+        else if (msg.includes('TAKEN') || msg.includes('STOLEN')) label = 'STOLEN FUNDS';
+        else if (msg.includes('DARK WEB')) label = 'DARK WEB';
+        else if (msg.includes('TOTAL')) label = 'TOTAL LOSS';
+
+        const item = document.createElement('div');
+        item.className = 'stolen-item';
+        item.innerHTML = `<div class="stolen-label">${label}</div><div class="stolen-value">${detail}</div>`;
+        body.insertBefore(item, body.firstChild);
+      },
+
+      closePanels() {
+        document.getElementById('attackPanel').classList.remove('show');
+        document.getElementById('stolenBank').classList.remove('show');
+        document.getElementById('locationAlert').classList.remove('show');
+        document.getElementById('attackBody').innerHTML = '';
+        document.getElementById('stolenBody').innerHTML = '';
+      },
+
+      showResult() {
+        const test = currentSlide.test;
+        document.getElementById('browserContent').innerHTML = `
+          <div class="result-screen show">
+            <div class="result-icon">💸</div>
+            <div class="result-title" style="color:#ff2d55;">YOU GOT SCAMMED</div>
+            <div class="result-sub">Here's what just happened to you:</div>
+
+            <div class="consequence-box">
+              <h3>💥 Real-World Consequences</h3>
+              <p>${test.outcomes.unsafe}</p>
+            </div>
+
+            <div style="background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.3); border-radius:14px; padding:18px; max-width:600px; margin:0 auto 25px;">
+              <h3 style="color:#ffd700; margin-bottom:8px;">🛡️ Prevention Tip</h3>
+              <p style="color:#d0d8f0; line-height:1.6;">💡 ${currentSlide.tip}</p>
+            </div>
+
+            <div class="action-btns">
+              <button class="btn btn-gold" onclick="sim.startSimulation()">🔄 Try Again</button>
+              <a class="btn btn-outline" href="index.html">← All Scams</a>
+            </div>
+          </div>
+        `;
+      }
+    };
+  </script>
+</body>
+</html>
